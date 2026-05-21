@@ -1,0 +1,21 @@
+{
+  "name": "@nucleo/auth",
+  "version": "1.0.0",
+  "description": "Authentication module for Nucleo",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "@nucleo/core": "file:../../packages/core",
+    "bcryptjs": "^2.4.3",
+    "fastify": "^4.20.0",
+    "jsonwebtoken": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.2",
+    "@types/jsonwebtoken": "^9.0.0",
+    "typescript": "^5.0.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@nucleo/auth",
+  "version": "1.0.0",
+  "description": "Authentication and session management",
+  "author": "Nucleo Team",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "nucleo": {
+    "requires": [],
+    "provides": [
+      "auth:login",
+      "auth:logout",
+      "auth:verify"
+    ],
+    "routes": [
+      {
+        "method": "POST",
+        "path": "/auth/login",
+        "handler": "routes/login",
+        "protected": false
+      }
+    ],
+    "migrations": [
+      "001_create_sessions"
+    ]
+  }
+}

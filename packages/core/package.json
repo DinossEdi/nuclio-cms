@@ -1,0 +1,40 @@
+{
+  "name": "@nucleo/core",
+  "version": "0.0.1",
+  "description": "Nucleo CMS Core Module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "nucleo": "./bin/nucleo.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "jest",
+    "prisma:generate": "prisma generate --schema=src/database/schema.prisma",
+    "prisma:migrate": "prisma migrate dev --schema=src/database/schema.prisma"
+  },
+  "keywords": [
+    "nucleo",
+    "cms",
+    "modular",
+    "typescript"
+  ],
+  "author": "Nucleo Team",
+  "license": "MIT",
+  "dependencies": {
+    "@prisma/client": "^5.0.0",
+    "bcryptjs": "^2.4.3",
+    "commander": "^11.0.0",
+    "dotenv": "^16.0.0",
+    "fastify": "^4.20.0",
+    "inquirer": "^8.2.5",
+    "prisma": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.2",
+    "@types/inquirer": "^8.2.5",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
