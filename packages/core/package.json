@@ -1,6 +1,9 @@
 {
   "name": "@nucleo/core",
-  "version": "0.0.1",
+  "version": "0.0.2",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Nucleo CMS Core Module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

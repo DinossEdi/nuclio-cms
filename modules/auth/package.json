@@ -1,14 +1,22 @@
 {
   "name": "@nucleo/auth",
   "version": "1.0.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Authentication module for Nucleo",
   "main": "dist/index.js",
+  "files": [
+    "dist/",
+    "migrations/",
+    "nucleo.json"
+  ],
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch"
   },
   "dependencies": {
-    "@nucleo/core": "file:../../packages/core",
+    "@nucleo/core": "workspace:*",
     "bcryptjs": "^2.4.3",
     "fastify": "^4.20.0",
     "jsonwebtoken": "^9.0.0"

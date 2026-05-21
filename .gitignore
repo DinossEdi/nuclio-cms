@@ -27,3 +27,6 @@ Thumbs.db
 
 # Turbo repo files
 .turbo/
+
+# Next.js build output
+**/.next/

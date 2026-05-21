@@ -1,8 +1,21 @@
 {
   "name": "@nucleo/admin",
-  "version": "0.0.1",
+  "version": "0.0.2",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Nucleo Admin UI",
   "main": "dist/index.js",
+  "files": [
+    "app/",
+    "components/",
+    "lib/",
+    "next-env.d.ts",
+    "next.config.js",
+    "postcss.config.js",
+    "tailwind.config.js",
+    "tsconfig.json"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -21,7 +34,10 @@
     "postcss": "^8.0.0",
     "tailwindcss": "^3.0.0"
   },
+  "devDependencies": {
+    "@nucleo/core": "workspace:*"
+  },
   "peerDependencies": {
-    "@nucleo/core": "^0.0.1"
+    "@nucleo/core": "^0.0.2"
   }
 }
