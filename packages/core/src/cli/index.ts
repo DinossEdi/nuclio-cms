@@ -7,6 +7,7 @@ import { uninstallCommand } from './commands/uninstall'
 import { listCommand } from './commands/list'
 import { enableCommand } from './commands/enable'
 import { disableCommand } from './commands/disable'
+import { devCommand } from './commands/dev'
 
 const program = new Command()
 
@@ -19,6 +20,7 @@ program
   .command('init')
   .description('Initialize a new Nucleo site')
   .argument('[name]', 'Project name', 'my-nucleo-site')
+  .option('--with-admin', 'Install admin UI (adds ~40MB)')
   .action(initCommand)
 
 program
@@ -49,5 +51,10 @@ program
   .description('Disable a module')
   .argument('<module>', 'Module name')
   .action(disableCommand)
+
+program
+  .command('dev')
+  .description('Start development server (API + Admin)')
+  .action(devCommand)
 
 program.parse()

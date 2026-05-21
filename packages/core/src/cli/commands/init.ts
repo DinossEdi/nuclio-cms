@@ -4,11 +4,13 @@ import { exec } from 'child_process'
 import { promisify } from 'util'
 import inquirer from 'inquirer'
 import { seedDatabase } from '../../database/seed'
-import { getPrismaClient } from '../../database/client'
 
 const execAsync = promisify(exec)
 
-export async function initCommand(projectName: string) {
+export async function initCommand(
+  projectName: string,
+  options: { withAdmin?: boolean } = {}
+) {
   console.log(`\n🚀 Initializing Nucleo site: ${projectName}\n`)
   
   // Create project directory
@@ -39,24 +41,46 @@ export async function initCommand(projectName: string) {
     }
   ])
   
-  // Resolve core dependency version/path
+  // Ask about admin UI if not specified
+  if (options.withAdmin === undefined) {
+    const uiAnswer = await inquirer.prompt([
+      {
+        type: 'confirm',
+        name: 'installAdmin',
+        message: 'Install admin UI? (adds ~40MB)',
+        default: false
+      }
+    ])
+    options.withAdmin = uiAnswer.installAdmin
+  }
+  
+  // Resolve core dependency
   const coreVersion = process.env.NUCLEO_DEV_PATH
     ? `file:${process.env.NUCLEO_DEV_PATH}`
     : 'latest'
   
   // Create package.json
-  const packageJson = {
+  const packageJson: any = {
     name: projectName,
     version: '1.0.0',
     private: true,
     scripts: {
-      dev: 'nucleo dev',
+      dev: options.withAdmin 
+        ? 'nucleo dev' 
+        : 'echo "No admin UI installed. Install with: nucleo install @nucleo/admin"',
       build: 'nucleo build',
       start: 'nucleo start'
     },
     dependencies: {
       '@nucleo/core': coreVersion
     }
+  }
+  
+  if (options.withAdmin) {
+    const adminVersion = process.env.NUCLEO_DEV_PATH
+      ? `file:${process.env.NUCLEO_DEV_PATH.replace('/core', '/admin')}`
+      : 'latest'
+    packageJson.dependencies['@nucleo/admin'] = adminVersion
   }
   
   writeFileSync(
@@ -67,14 +91,14 @@ export async function initCommand(projectName: string) {
   
   // Create .env file
   const siteId = `site_${Date.now()}`
-  const dbPath = join(projectPath, 'nucleo.db').replace(/\\/g, '/')
-  const envContent = `DATABASE_URL="file:${dbPath}"\nSITE_ID="${siteId}"\nNODE_ENV="development"\n`
+  const absoluteDbPath = join(projectPath, 'nucleo.db')
+  const envContent = `DATABASE_URL="file:${absoluteDbPath}"\nSITE_ID="${siteId}"\nNODE_ENV="development"\nADMIN_URL="http://localhost:3000"\n`
   
   writeFileSync(join(projectPath, '.env'), envContent)
   console.log('✓ Created .env file')
   
   // Create .gitignore
-  const gitignoreContent = `node_modules/\n.env\nnucleo.db\ndist/\n.turbo/\n`
+  const gitignoreContent = `node_modules/\n.env\nnucleo.db\ndist/\n.turbo/\n.next/\n`
   writeFileSync(join(projectPath, '.gitignore'), gitignoreContent)
   console.log('✓ Created .gitignore')
   
@@ -86,17 +110,31 @@ export async function initCommand(projectName: string) {
   
   // Initialize database
   console.log('\n🗄️  Initializing database...')
-  const schemaPath = join('node_modules', '@nucleo', 'core', 'src', 'database', 'schema.prisma')
-  await execAsync(`npx prisma migrate dev --name init --schema=${schemaPath}`)
+  const schemaPath = join('node_modules', '@nucleo', 'core', 'prisma', 'schema.prisma')
+  await execAsync(`npx prisma migrate dev --name init --schema=${schemaPath}`, {
+    env: { ...process.env, DATABASE_URL: `file:${absoluteDbPath}` }
+  })
   console.log('✓ Database initialized')
   
   // Seed database
-  process.env.DATABASE_URL = `file:${dbPath}`
+  process.env.DATABASE_URL = `file:${absoluteDbPath}`
   await seedDatabase(siteId, answers.adminEmail, answers.adminPassword)
   
-  console.log(`\n✅ Nucleo site initialized!\n`)
-  console.log(`Next steps:`)
-  console.log(`  cd ${projectName}`)
-  console.log(`  nucleo install @nucleo/auth`)
-  console.log(`  nucleo dev\n`)
+  const sizeInfo = options.withAdmin ? '(Core + Admin - ~55MB)' : '(Core only - ~15MB)'
+  console.log(`\n✅ Nucleo site initialized! ${sizeInfo}\n`)
+  
+  if (options.withAdmin) {
+    console.log(`Next steps:`)
+    console.log(`  cd ${projectName}`)
+    console.log(`  nucleo dev`)
+    console.log(`  `)
+    console.log(`Then visit: http://localhost:3000/admin\n`)
+  } else {
+    console.log(`Next steps:`)
+    console.log(`  cd ${projectName}`)
+    console.log(`  nucleo install @nucleo/auth`)
+    console.log(`  `)
+    console.log(`To add admin UI later:`)
+    console.log(`  nucleo install @nucleo/admin\n`)
+  }
 }

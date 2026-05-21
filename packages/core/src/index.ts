@@ -3,6 +3,7 @@
 export { CoreAPI } from './api/CoreAPI'
 export { getPrismaClient, disconnectPrisma } from './database/client'
 export { seedDatabase } from './database/seed'
+export { startServer } from './server'
 
 export type {
   ModuleManifest,
