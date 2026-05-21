@@ -26,7 +26,7 @@ program
 program
   .command('install')
   .description('Install a module')
-  .argument('<module>', 'Module name (e.g., @nucleo/auth)')
+  .argument('<module>', 'Module name (e.g., @nucleocms/auth)')
   .action(installCommand)
 
 program

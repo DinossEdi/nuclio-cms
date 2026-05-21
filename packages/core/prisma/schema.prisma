@@ -42,7 +42,7 @@ model User {
 model Module {
   id          String   @id @default(cuid())
   siteId      String
-  name        String   // e.g., "@nucleo/auth"
+  name        String   // e.g., "@nucleocms/auth"
   version     String   // e.g., "1.0.0"
   status      String   @default("installed") // "installed" | "disabled"
   installedAt DateTime @default(now())
@@ -55,7 +55,7 @@ model Module {
 model Migration {
   id            String   @id @default(cuid())
   siteId        String
-  moduleName    String   // e.g., "@nucleo/auth"
+  moduleName    String   // e.g., "@nucleocms/auth"
   migrationName String   // e.g., "001_create_sessions"
   ranAt         DateTime @default(now())
   

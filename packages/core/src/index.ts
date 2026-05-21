@@ -1,4 +1,4 @@
-// Main exports for @nucleo/core package
+// Main exports for @nucleocms/core package
 
 export { CoreAPI } from './api/CoreAPI'
 export { getPrismaClient, disconnectPrisma } from './database/client'

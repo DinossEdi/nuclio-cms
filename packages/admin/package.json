@@ -1,5 +1,5 @@
 {
-  "name": "@nucleo/admin",
+  "name": "@nucleocms/admin",
   "version": "0.0.2",
   "publishConfig": {
     "access": "public"
@@ -35,9 +35,9 @@
     "tailwindcss": "^3.0.0"
   },
   "devDependencies": {
-    "@nucleo/core": "workspace:*"
+    "@nucleocms/core": "workspace:*"
   },
   "peerDependencies": {
-    "@nucleo/core": "^0.0.2"
+    "@nucleocms/core": "^0.0.2"
   }
 }

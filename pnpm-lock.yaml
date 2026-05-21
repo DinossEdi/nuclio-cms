@@ -14,7 +14,7 @@ importers:
 
   modules/auth:
     dependencies:
-      '@nucleo/core':
+      '@nucleocms/core':
         specifier: workspace:*
         version: link:../../packages/core
       bcryptjs:
@@ -70,7 +70,7 @@ importers:
         specifier: ^5.0.0
         version: 5.9.3
     devDependencies:
-      '@nucleo/core':
+      '@nucleocms/core':
         specifier: workspace:*
         version: link:../core
 

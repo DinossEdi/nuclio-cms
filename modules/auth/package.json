@@ -1,5 +1,5 @@
 {
-  "name": "@nucleo/auth",
+  "name": "@nucleocms/auth",
   "version": "1.0.0",
   "publishConfig": {
     "access": "public"
@@ -16,7 +16,7 @@
     "dev": "tsc --watch"
   },
   "dependencies": {
-    "@nucleo/core": "workspace:*",
+    "@nucleocms/core": "workspace:*",
     "bcryptjs": "^2.4.3",
     "fastify": "^4.20.0",
     "jsonwebtoken": "^9.0.0"

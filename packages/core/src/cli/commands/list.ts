@@ -19,7 +19,7 @@ export async function listCommand() {
     if (modules.length === 0) {
       console.log('\nℹ️  No modules installed yet\n')
       console.log('Install your first module with:')
-      console.log('  nucleo install @nucleo/auth\n')
+      console.log('  nucleo install @nucleocms/auth\n')
       return
     }
     

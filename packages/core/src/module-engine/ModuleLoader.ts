@@ -12,14 +12,14 @@ export class ModuleLoader {
     const nodeModulesPath = join(process.cwd(), 'node_modules')
     const foundModules: string[] = []
     
-    // Scan @nucleo/* packages
-    const nucleoPath = join(nodeModulesPath, '@nucleo')
+    // Scan @nucleocms/* packages
+    const nucleoPath = join(nodeModulesPath, '@nucleocms')
     if (existsSync(nucleoPath)) {
       const nucleoModules = readdirSync(nucleoPath)
       for (const moduleName of nucleoModules) {
         const manifestPath = join(nucleoPath, moduleName, 'nucleo.json')
         if (existsSync(manifestPath)) {
-          foundModules.push(`@nucleo/${moduleName}`)
+          foundModules.push(`@nucleocms/${moduleName}`)
         }
       }
     }

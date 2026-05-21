@@ -132,7 +132,7 @@ export default function ModulesPage() {
             type="text"
             value={installName}
             onChange={(e) => setInstallName(e.target.value)}
-            placeholder="@nucleo/media"
+            placeholder="@nucleocms/media"
             className="flex-1 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             disabled={actionLoading}
           />
@@ -145,7 +145,7 @@ export default function ModulesPage() {
           </button>
         </form>
         <p className="mt-2 text-sm text-gray-500">
-          Enter a module name like <code className="px-1 py-0.5 bg-gray-100 rounded">@nucleo/auth</code> or <code className="px-1 py-0.5 bg-gray-100 rounded">@community/analytics</code>
+          Enter a module name like <code className="px-1 py-0.5 bg-gray-100 rounded">@nucleocms/auth</code> or <code className="px-1 py-0.5 bg-gray-100 rounded">@community/analytics</code>
         </p>
       </div>
 

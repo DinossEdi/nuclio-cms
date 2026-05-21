@@ -1,5 +1,5 @@
 {
-  "name": "@nucleo/auth",
+  "name": "@nucleocms/auth",
   "version": "1.0.0",
   "description": "Authentication and session management",
   "author": "Nucleo Team",

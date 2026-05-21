@@ -7,12 +7,12 @@ export async function devCommand() {
   console.log('\n🚀 Starting Nucleo dev server...\n')
   
   // Check if admin is installed
-  const hasAdmin = existsSync(join(process.cwd(), 'node_modules', '@nucleo', 'admin'))
+  const hasAdmin = existsSync(join(process.cwd(), 'node_modules', '@nucleocms', 'admin'))
   
   if (!hasAdmin) {
     console.log('❌ Admin UI not installed')
     console.log('\nTo install admin UI:')
-    console.log('  nucleo install @nucleo/admin')
+    console.log('  nucleo install @nucleocms/admin')
     console.log('\nOr use CLI commands:')
     console.log('  nucleo list')
     console.log('  nucleo install <module>\n')
@@ -28,7 +28,7 @@ export async function devCommand() {
   }
   
   // Start Next.js admin UI
-  const adminPath = join(process.cwd(), 'node_modules', '@nucleo', 'admin')
+  const adminPath = join(process.cwd(), 'node_modules', '@nucleocms', 'admin')
   
   console.log('✓ Starting admin UI...\n')
   

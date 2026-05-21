@@ -2,7 +2,7 @@
  * Module manifest structure (nucleo.json)
  */
 export interface ModuleManifest {
-  name: string                    // e.g., "@nucleo/auth"
+  name: string                    // e.g., "@nucleocms/auth"
   version: string                 // e.g., "1.0.0"
   description: string
   author: string
@@ -10,7 +10,7 @@ export interface ModuleManifest {
   main: string                    // Entry point: "dist/index.js"
   
   nucleo: {
-    requires: string[]            // Dependencies: ["@nucleo/media"]
+    requires: string[]            // Dependencies: ["@nucleocms/media"]
     provides: string[]            // Capabilities: ["auth:login", "auth:register"]
     routes?: RouteDefinition[]
     middleware?: MiddlewareDefinition[]

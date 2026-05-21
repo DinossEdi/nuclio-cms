@@ -33,8 +33,8 @@ export class ModuleInstaller {
     // 1. Download from npm or local dev directory
     console.log('⬇️  Downloading from npm...')
     try {
-      if (process.env.NUCLEO_DEV_MODULES_PATH && moduleName.startsWith('@nucleo/')) {
-        const localName = moduleName.replace('@nucleo/', '')
+      if (process.env.NUCLEO_DEV_MODULES_PATH && moduleName.startsWith('@nucleocms/')) {
+        const localName = moduleName.replace('@nucleocms/', '')
         const localPath = join(process.env.NUCLEO_DEV_MODULES_PATH, localName)
         console.log(`[Dev Mode] Installing from local path: ${localPath}`)
         await execAsync(`npm install "${localPath}"`)

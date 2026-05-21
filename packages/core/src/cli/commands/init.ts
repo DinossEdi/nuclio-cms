@@ -67,12 +67,12 @@ export async function initCommand(
     scripts: {
       dev: options.withAdmin 
         ? 'nucleo dev' 
-        : 'echo "No admin UI installed. Install with: nucleo install @nucleo/admin"',
+        : 'echo "No admin UI installed. Install with: nucleo install @nucleocms/admin"',
       build: 'nucleo build',
       start: 'nucleo start'
     },
     dependencies: {
-      '@nucleo/core': coreVersion
+      '@nucleocms/core': coreVersion
     }
   }
   
@@ -80,7 +80,7 @@ export async function initCommand(
     const adminVersion = process.env.NUCLEO_DEV_PATH
       ? `file:${process.env.NUCLEO_DEV_PATH.replace('/core', '/admin')}`
       : 'latest'
-    packageJson.dependencies['@nucleo/admin'] = adminVersion
+    packageJson.dependencies['@nucleocms/admin'] = adminVersion
   }
   
   writeFileSync(
@@ -110,7 +110,7 @@ export async function initCommand(
   
   // Initialize database
   console.log('\n🗄️  Initializing database...')
-  const schemaPath = join('node_modules', '@nucleo', 'core', 'prisma', 'schema.prisma')
+  const schemaPath = join('node_modules', '@nucleocms', 'core', 'prisma', 'schema.prisma')
   await execAsync(`npx prisma migrate dev --name init --schema=${schemaPath}`, {
     env: { ...process.env, DATABASE_URL: `file:${absoluteDbPath}` }
   })
@@ -132,9 +132,9 @@ export async function initCommand(
   } else {
     console.log(`Next steps:`)
     console.log(`  cd ${projectName}`)
-    console.log(`  nucleo install @nucleo/auth`)
+    console.log(`  nucleo install @nucleocms/auth`)
     console.log(`  `)
     console.log(`To add admin UI later:`)
-    console.log(`  nucleo install @nucleo/admin\n`)
+    console.log(`  nucleo install @nucleocms/admin\n`)
   }
 }

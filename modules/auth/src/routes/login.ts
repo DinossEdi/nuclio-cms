@@ -1,7 +1,7 @@
 import { FastifyRequest, FastifyReply } from 'fastify'
 import { compareSync } from 'bcryptjs'
 import { sign } from 'jsonwebtoken'
-import { getPrismaClient } from '@nucleo/core'
+import { getPrismaClient } from '@nucleocms/core'
 
 interface LoginBody {
   email: string
