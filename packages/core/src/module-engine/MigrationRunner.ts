@@ -77,6 +77,6 @@ export class MigrationRunner {
       orderBy: { ranAt: 'asc' }
     })
     
-    return migrations.map(m => m.migrationName)
+    return migrations.map((m: any) => m.migrationName)
   }
 }

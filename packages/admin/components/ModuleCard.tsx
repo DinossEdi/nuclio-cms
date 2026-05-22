@@ -1,6 +1,11 @@
 'use client'
 
 import { Module } from '../lib/api'
+import { Card, CardHeader, CardTitle, CardBody, CardFooter } from './ui/Card'
+import { Badge } from './ui/Badge'
+import { Button } from './ui/Button'
+import { Package, Trash2, ShieldCheck, Play, Power, Calendar, RefreshCw } from 'lucide-react'
+import { cn } from '../lib/utils'
 
 interface ModuleCardProps {
   module: Module
@@ -20,51 +25,77 @@ export default function ModuleCard({
   const isEnabled = module.status === 'installed'
 
   return (
-    <div className="bg-white rounded-lg shadow p-6">
-      <div className="flex items-start justify-between">
-        <div className="flex-1">
-          <h3 className="text-lg font-semibold text-gray-900">{module.name}</h3>
-          <p className="text-sm text-gray-500 mt-1">Version {module.version}</p>
-          <p className="text-xs text-gray-400 mt-2">
-            Installed {new Date(module.installedAt).toLocaleDateString()}
+    <Card className="flex flex-col justify-between h-full group transition-all duration-200">
+      <div>
+        {/* Card Header */}
+        <CardHeader className="mb-4 pb-3 border-b border-neutral-100 dark:border-neutral-800">
+          <div className="flex items-center gap-3">
+            <div className="bg-neutral-50 dark:bg-neutral-800 p-2 rounded-lg text-neutral-500 group-hover:text-blue-500 transition-colors">
+              <Package className="w-5 h-5" />
+            </div>
+            <div>
+              <CardTitle className="text-base font-semibold text-neutral-900 dark:text-neutral-0">
+                {module.name}
+              </CardTitle>
+              <span className="text-xs text-neutral-400 font-mono mt-0.5 block">
+                v{module.version}
+              </span>
+            </div>
+          </div>
+          
+          <Badge variant={isEnabled ? 'success' : 'neutral'} className="text-[10px] font-mono select-none">
+            {isEnabled ? '✓ Active' : '○ Disabled'}
+          </Badge>
+        </CardHeader>
+
+        {/* Card Body */}
+        <CardBody className="space-y-4">
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+            {module.name.includes('auth') 
+              ? 'Core authentication and visual session management module. Handles secure local cookie auth and cryptographic password hashing schemas.' 
+              : 'CMS plugin extension. Dynamically registers API server controllers and custom route pipelines with internal database migration support.'}
           </p>
-        </div>
-        <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${
-          isEnabled 
-            ? 'bg-green-100 text-green-800' 
-            : 'bg-gray-100 text-gray-800'
-        }`}>
-          {isEnabled ? '✓ Enabled' : '○ Disabled'}
-        </span>
+
+          <div className="flex items-center gap-2 text-[11px] text-neutral-450 dark:text-neutral-500 font-mono">
+            <Calendar className="w-3.5 h-3.5" />
+            <span>Installed: {new Date(module.installedAt).toLocaleDateString()}</span>
+          </div>
+        </CardBody>
       </div>
 
-      <div className="mt-6 flex space-x-3">
+      {/* Card Footer */}
+      <CardFooter className="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between gap-3">
         {isEnabled ? (
-          <button
+          <Button
             onClick={() => onDisable(module.name)}
             disabled={loading}
-            className="flex-1 px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            variant="secondary"
+            className="flex-1 text-xs py-2 px-3 font-semibold h-9"
           >
+            <Power className="w-3.5 h-3.5 text-neutral-500 mr-1" />
             Disable
-          </button>
+          </Button>
         ) : (
-          <button
+          <Button
             onClick={() => onEnable(module.name)}
             disabled={loading}
-            className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            variant="primary"
+            className="flex-1 text-xs py-2 px-3 font-semibold h-9"
           >
+            <Play className="w-3.5 h-3.5 mr-1" />
             Enable
-          </button>
+          </Button>
         )}
         
         <button
           onClick={() => onUninstall(module.name)}
           disabled={loading}
-          className="px-4 py-2 border border-red-300 text-red-700 rounded-md text-sm font-medium hover:bg-red-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="p-2 border border-red-200 dark:border-red-900/30 hover:border-red-500 dark:hover:border-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 text-red-500 rounded-md transition-all h-9 w-9 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+          title={`Uninstall ${module.name}`}
         >
-          Uninstall
+          <Trash2 className="w-4 h-4" />
         </button>
-      </div>
-    </div>
+      </CardFooter>
+    </Card>
   )
 }

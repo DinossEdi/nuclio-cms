@@ -56,7 +56,7 @@ export class ModuleInstaller {
     const installedModules = await this.db.module.findMany({
       where: { siteId, status: 'installed' }
     })
-    const installedModuleNames = installedModules.map(m => m.name)
+    const installedModuleNames = installedModules.map((m: any) => m.name)
     
     this.loader.validateDependencies(manifest, installedModuleNames)
     console.log('✓ Dependencies satisfied')
@@ -148,7 +148,7 @@ export class ModuleInstaller {
       where: { siteId },
       orderBy: { installedAt: 'desc' }
     })
-    return modules.map(m => ({
+    return modules.map((m: any) => ({
       ...m,
       status: m.status as 'installed' | 'disabled'
     }))

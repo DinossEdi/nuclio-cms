@@ -1,13 +1,10 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
-import Sidebar from '../components/Sidebar'
-
-const inter = Inter({ subsets: ['latin'] })
+import LayoutShell from '../components/LayoutShell'
 
 export const metadata: Metadata = {
-  title: 'Nucleo Admin',
-  description: 'Nucleo CMS Administration',
+  title: 'Nucleo Admin | Clarity. Function. Craft.',
+  description: 'Nucleo CMS Administration Portal',
 }
 
 export default function RootLayout({
@@ -16,16 +13,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
-        <div className="flex h-screen bg-gray-100">
-          <Sidebar />
-          <main className="flex-1 overflow-y-auto">
-            <div className="container mx-auto px-6 py-8">
-              {children}
-            </div>
-          </main>
-        </div>
+    <html lang="en" className="h-full">
+      <body className="h-full antialiased font-sans">
+        <LayoutShell>{children}</LayoutShell>
       </body>
     </html>
   )
