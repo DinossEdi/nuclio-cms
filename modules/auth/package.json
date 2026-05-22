@@ -1,11 +1,12 @@
 {
   "name": "@nucleocms/auth",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publishConfig": {
     "access": "public"
   },
-  "description": "Authentication module for Nucleo",
+  "description": "Authentication module for Nucleo CMS",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "files": [
     "dist/",
     "migrations/",
@@ -13,7 +14,8 @@
   ],
   "scripts": {
     "build": "tsc",
-    "dev": "tsc --watch"
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@nucleocms/core": "workspace:*",
